@@ -1,0 +1,15 @@
+node_modules/
+storybook-static/
+dist/
+var/
+*.log
+.DS_Store
+.env*
+**/.env*
+.mcp.json
+**/.mcp.json
+.vercel/
+.claude/
+.qwen/
+.vscode/
+# Keep .ds token inputs, lock, provenance, and actual review records.

@@ -1,0 +1,132 @@
+/* Button — semantic/layout 토큰만 참조한다. primitive 직접 참조 금지(G1). */
+.ds-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: calc(var(--spacing) * 2);
+  padding: calc(var(--spacing) * 2) calc(var(--spacing) * 4);
+  border: var(--border-width-thin) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-body-1);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--leading-normal);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background var(--duration-fast) var(--ease-standard);
+}
+
+.ds-button--primary {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.ds-button--secondary {
+  background: var(--color-surface-raised);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.ds-button--outline {
+  background: transparent;
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.ds-button--tertiary {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text);
+}
+
+.ds-button--primary:hover:not(:disabled) { background: var(--color-primary-hover); }
+.ds-button--primary:active:not(:disabled) { background: var(--color-primary-active); }
+
+.ds-button--l { min-height: calc(var(--spacing) * 10); }
+.ds-button--m { min-height: calc(var(--spacing) * 8); }
+.ds-button--s { min-height: calc(var(--spacing) * 7); }
+
+.ds-button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.ds-button:disabled,
+.ds-button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Local font asset supplied for the approved R8 classroom examples. */
+@font-face {
+  font-family: 'R8 Inter';
+  src: url('./fonts/inter-latin-600-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+/* Approved Button revision 2. Only text-only primary/outline buttons opt in.
+   The ancestor owns dimensions: either set --r8-example-width/height there,
+   or provide a dimensioned wrapper and let the button fill it completely.
+   No label-specific dimensions or persistent interaction state are added. */
+.r8-button-scope .ds-button:is(.ds-button--primary, .ds-button--outline):not(.ds-button--hasicon) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-r8-button);
+  font-size: var(--text-r8-button);
+  font-weight: var(--font-weight-r8-button);
+  line-height: var(--leading-r8-button);
+  font-synthesis: none;
+  text-align: center;
+  cursor: pointer;
+  transform: none;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.r8-button-scope .ds-button--primary:not(.ds-button--hasicon) {
+  background: var(--color-r8-button-primary-bg);
+  color: var(--color-r8-button-primary-text);
+  border-color: transparent;
+}
+
+.r8-button-scope .ds-button--primary:not(.ds-button--hasicon):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-r8-button-primary-bg-hover);
+}
+
+.r8-button-scope .ds-button--primary:not(.ds-button--hasicon):active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-r8-button-primary-bg-pressed);
+}
+
+.r8-button-scope .ds-button--outline:not(.ds-button--hasicon) {
+  background: var(--color-r8-button-outline-bg);
+  color: var(--color-r8-button-outline-text);
+  border: var(--border-width-thin) solid var(--color-r8-button-outline-border);
+}
+
+.r8-button-scope .ds-button--outline:not(.ds-button--hasicon):hover:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-r8-button-outline-bg-hover);
+}
+
+.r8-button-scope .ds-button--outline:not(.ds-button--hasicon):active:not(:disabled):not([aria-disabled="true"]) {
+  background: var(--color-r8-button-outline-bg-pressed);
+}
+
+.r8-button-scope .ds-button:is(.ds-button--primary, .ds-button--outline):not(.ds-button--hasicon):focus-visible {
+  outline: var(--border-width-thick) solid var(--color-r8-button-focus-ring);
+  outline-offset: var(--border-width-thick);
+}
+
+.r8-button-scope .ds-button:is(.ds-button--primary, .ds-button--outline):not(.ds-button--hasicon):disabled,
+.r8-button-scope .ds-button:is(.ds-button--primary, .ds-button--outline):not(.ds-button--hasicon)[aria-disabled="true"] {
+  background: var(--color-r8-button-disabled-bg);
+  color: var(--color-r8-button-disabled-text);
+  cursor: not-allowed;
+  opacity: 1;
+}

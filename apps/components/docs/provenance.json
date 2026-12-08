@@ -1,0 +1,20 @@
+{
+  "schema": "sd3781-r8-local-candidate/1",
+  "upstream": {
+    "name": "DS-Starter",
+    "release_url": "https://github.com/DearKim/DS-Starter-Kit/releases/latest/download/DS-Starter.zip",
+    "archive_sha256": "88cb923a0e7dc77ffbf4a764050a1bcdb024cbc450b0911f9ad6416dc95b0405",
+    "archive_commit_identifier": "0fc1d711e18afd3f6465d54186bc886a7c145eb4",
+    "archive_commit_note": "Identifier recorded in the received release archive, not a commit made by this task."
+  },
+  "linked_static_sha256": "c5235d5ea08fc50c575c0c184dd27b4f0ccc2a108685f5d1294142e1d19dcf68",
+  "latest_download_sha256": "a415bf31af54e200799f51690f97236ee2112a2e85230105393ceeb210be775c",
+  "latest_download_relation": "Identical after removing the standalone initial rooms-route statement; embedded card details retain their per-listing routes.",
+  "source_model": "Starter SAMPLEKEY123 data remains sample data. R8 colors and typography are local source overrides, not bound Figma variables.",
+  "review_state": {
+    "Button": "Actual recorded student acceptance of demonstrated mouse color effects; independent student keyboard/disabled checks not attested.",
+    "Card": "Actual implementation authorization; finished-component student review pending."
+  },
+  "publication": "Local candidate only. No auth, git operation, commit, deployment, or external publication performed.",
+  "media_rights": "Parent handles R8 media rights before publication; this preparation does not grant or certify rights."
+}

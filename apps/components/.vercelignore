@@ -1,0 +1,15 @@
+.git/
+node_modules/
+storybook-static/
+dist/
+var/
+**/*.log
+**/.DS_Store
+.env*
+**/.env*
+.mcp.json
+**/.mcp.json
+.vercel/
+.claude/
+.qwen/
+.vscode/

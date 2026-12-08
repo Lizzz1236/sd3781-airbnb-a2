@@ -1,8 +1,8 @@
-# SD3781 R8 Storybook · DS-Starter candidate
+SD3781 R8 Storybook · DS-Starter candidate
 
 This app preserves the teacher's DS-Starter source and adds the existing assignment R8 Button and Listing Card stories. It is a local GitHub/Vercel candidate, not a published site or a signed submission.
 
-## Build and preview
+Build and preview
 
 Use Node.js 22 and the pinned `pnpm@10.27.0`. From this directory:
 
@@ -22,7 +22,7 @@ python3 -m http.server 6006 --bind 127.0.0.1 --directory storybook-static
 
 Open `http://127.0.0.1:6006/?path=/story/r8-button--try-buttons` or `http://127.0.0.1:6006/?path=/story/r8-listing-card--korea-collection`. The card's detail iframe loads the included `r8-stays.html` with the selected listing ID. The static detail preserves the latest no-footer version and contains no private Hanok reference images.
 
-## Vercel settings after publication approval
+Vercel settings after publication approval
 
 Set the Vercel project Root Directory to `apps/components` when importing the parent repository. The app's `vercel.json` selects no application framework, installs with the frozen pnpm lockfile, builds the scoped stories, and serves `storybook-static`. Do not add a catch-all SPA rewrite: Storybook's `iframe.html`, assets, index and `r8-stays.html` must remain separately reachable.
 

@@ -217,7 +217,7 @@ export default function StayPreview() {
             Explore stays
           </a>
           <button
-            className="account-trigger outline"
+            className="account-trigger outline profile-action"
             onClick={() => account.current?.showModal()}
           >
             <UserRound size={16} />

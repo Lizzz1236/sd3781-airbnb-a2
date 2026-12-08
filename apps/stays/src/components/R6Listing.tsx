@@ -359,9 +359,6 @@ export function ListingDetail({
             {s.city}, {s.country}
           </p>
         </div>
-        <a className="outline" href={detailLink(s, "rooms")}>
-          Rooms & photos
-        </a>
       </div>
       {tab === "overview" && (
         <div className={"r6-hero r6-mosaic count-" + Math.min(3,base.length)}>
@@ -534,7 +531,7 @@ export function ListingDetail({
               <p className="small muted">
                 Messages stay on this device.
               </p>
-              <a className="outline" href={detailLink(s, "chat")}>
+              <a className="outline host-message-action" href={detailLink(s, "chat")}>
                 <MessageCircle size={16} />
                 Message {s.operator || s.name}
               </a>
@@ -556,7 +553,7 @@ export function ListingDetail({
                   <strong>{s.operator || s.name}</strong>
                   <small>Local chat</small>
                 </div>
-                <a className="outline" href={detailLink(s, "chat")}>
+                <a className="outline host-message-action" href={detailLink(s, "chat")}>
                   Message operator
                 </a>
               </div>

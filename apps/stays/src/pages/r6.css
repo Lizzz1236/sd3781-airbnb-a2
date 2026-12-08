@@ -10,6 +10,22 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+.stay-app .profile-action {
+  --action-border: #999;
+  --action-focus: #565656;
+}
+.stay-app .host-message-action {
+  --action-border: #db778e;
+  --action-focus: #ad3f62;
+}
+.stay-app .outline:is(.profile-action, .host-message-action) {
+  border-color: var(--action-border);
+  outline: none;
+}
+.stay-app .outline:is(.profile-action, .host-message-action):focus-visible {
+  outline: 3px solid var(--action-focus);
+  outline-offset: 3px;
+}
 .r6-search {
   border: 1px solid var(--border);
   border-radius: 20px;

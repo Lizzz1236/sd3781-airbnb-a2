@@ -244,7 +244,7 @@ export function Checkout({
                   Continue as guest
                   <ArrowRight size={16} />
                 </button>
-                <button className="outline" onClick={openAccount}>
+                <button className="outline profile-action" onClick={openAccount}>
                   {sampleProfile
                     ? "View sample profile"
                     : "Optional demo profile"}
@@ -420,7 +420,7 @@ export function Checkout({
                 <a className="primary" href="#home">
                   Explore other stays
                 </a>
-                <a className="outline" href={detailLink(s, "chat")}>
+                <a className="outline host-message-action" href={detailLink(s, "chat")}>
                   Open local demo chat
                 </a>
               </div>

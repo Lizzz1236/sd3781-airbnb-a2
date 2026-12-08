@@ -1,6 +1,6 @@
-# Korean stays · Airbnb redesign
+Korean stays（STAY 2527) · Airbnb redesign
 
-**Lum Lok Yi Liz** · SD3781 Interface Design · Assignment 2
+Lum Lok Yi Liz（26032821d）· SD3781 Interface Design · Assignment 2
 
 [Open the live website](https://sd3781-a2-stays.vercel.app/) · [Explore the Storybook components](https://sd3781-a2-storybook.vercel.app/?path=/story/r8-listing-card--stay-2572) · [View the Figma design](https://www.figma.com/design/mccMqKYOhl86xCDNeCbr7A/testing-Airbnb-UI-Kit--Community---Copy-?node-id=3348-33756)
 

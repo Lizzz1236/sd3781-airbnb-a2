@@ -1,0 +1,132 @@
+[
+  {
+    "file": "media/josun-busan-5293190a933d.jpg",
+    "bytes": 91867,
+    "sha256": "8035e5c7f97209cd96fe6d6620834b8a3a63d62acb59a3d9400165e8f39f7c95"
+  },
+  {
+    "file": "media/josun-busan-bccd3174e52a.jpg",
+    "bytes": 99951,
+    "sha256": "c1fff1e6755b1b4ee47b0c53a5c3dc90f69f21bb28b3f9713a4a23faff4c9654"
+  },
+  {
+    "file": "media/lotte-seoul-G7ckYK-42d4cca4c0.jpg",
+    "bytes": 234368,
+    "sha256": "42d4cca4c08db5a180e0b1e7e2f0e185595d1d0a2414b45cca389195ee36078a"
+  },
+  {
+    "file": "media/lotte-seoul-c6640fa168d3.jpg",
+    "bytes": 104100,
+    "sha256": "535a853a5c19558c34d346fc1798d251b0ec5b772b0014908a512d590fa27df5"
+  },
+  {
+    "file": "media/nest-incheon-51886533b479.jpg",
+    "bytes": 56896,
+    "sha256": "e7c719688845848ffa05692427898defc9226bea63e659f69764115d2bf928ce"
+  },
+  {
+    "file": "media/nest-incheon-af4a2de7db21.jpg",
+    "bytes": 51745,
+    "sha256": "4d18ba827129d88ea204a0930c59e40467a2727e5c525af21987f637e213e534"
+  },
+  {
+    "file": "media/nest-incheon-da4628bb2425.jpg",
+    "bytes": 37326,
+    "sha256": "237ffa2bd8d2dcd1844e1ad64dd1e2f312905c6d8f1b49f139fb5763390068d3"
+  },
+  {
+    "file": "media/nest-incheon-gpNYeL-f17ef8323d.jpg",
+    "bytes": 166817,
+    "sha256": "f17ef8323d11eb88df4444c8fef9653891da3487f1d2f10826ecafdfe4462373"
+  },
+  {
+    "file": "media/paradise-busan-695e33ef552f.jpg",
+    "bytes": 107377,
+    "sha256": "e200bd9711dbc0756302eebca5d39eed5408658ad834ce0b0b08e44051e34c93"
+  },
+  {
+    "file": "media/ragung-df6fcfe43eb8.jpg",
+    "bytes": 141256,
+    "sha256": "6691f725b7310fc823439354ba281a4212cb2d70aa71433ec0a3d617daa9b095"
+  },
+  {
+    "file": "media/ragung-ref-1a12033c82.jpg",
+    "bytes": 48163,
+    "sha256": "1a12033c8234b5e11b7a09099a9ac42cc175acbf930196574f3aff53c06dece8"
+  },
+  {
+    "file": "media/ragung-ref-f16f0ec331.jpg",
+    "bytes": 106855,
+    "sha256": "f16f0ec331d272ffc87309f92f981e55946622a6bbd7fe42d2e107567b614803"
+  },
+  {
+    "file": "media/seamarq-8c8f32a3e6a7.jpg",
+    "bytes": 112059,
+    "sha256": "e2bc04a381397a487a278d5c0e965bc166aa3dad42423d134cbd5d904c221074"
+  },
+  {
+    "file": "media/shilla-jeju-913c178871c8.jpg",
+    "bytes": 138963,
+    "sha256": "68fec74f080ed4bcd677eead89d4af74bc4c8d75df1537356f3fa2f956a472b8"
+  },
+  {
+    "file": "media/shilla-jeju-ab8f63ecc263.jpg",
+    "bytes": 151488,
+    "sha256": "d34d698a2bbfb764369c81a714be30f84ab30ca2eb954c9ae39ecfe15c094c18"
+  },
+  {
+    "file": "media/shilla-seoul-09368bf18cc0.jpg",
+    "bytes": 70595,
+    "sha256": "d86cdf6931ca71204559c4f31cdc8417e9e9149c9699512faf4d9f4c7ba633b1"
+  },
+  {
+    "file": "media/stay2572-4463b5745c64.jpg",
+    "bytes": 23829,
+    "sha256": "94b2b2d548ae39a1cb5221cf06dbf27a1cfb5ee05c43a5e539d56e069ad2dc16"
+  },
+  {
+    "file": "media/stay2572-6cc9587f4fc6.jpg",
+    "bytes": 13629,
+    "sha256": "b4db6d20a5f3f7ad4acf3443ae4a32fb70d2471482dd584d3e9357aa2330141d"
+  },
+  {
+    "file": "media/stay2572-7sA803-bea3d50e6d.jpg",
+    "bytes": 35491,
+    "sha256": "bea3d50e6d269c252b2edcb83a61181826fe0fc9984337409af3e0f24b812300"
+  },
+  {
+    "file": "media/stay2572-NLz4LK-56c62f8174.jpg",
+    "bytes": 110552,
+    "sha256": "56c62f8174b7e1cba2c08bd583a69356b5fe9d83e31b334e1a3faa34f8621866"
+  },
+  {
+    "file": "media/stay2572-e990c1e60134.jpg",
+    "bytes": 52560,
+    "sha256": "2240692ec9acaf29b24e7767b34fbdb50b1c9321c4d4e9effbab12cecdcc9a91"
+  },
+  {
+    "file": "media/stay2572-wNAhQY-4817df46e2.jpg",
+    "bytes": 70877,
+    "sha256": "4817df46e2aa0e7d8469a6e40adb6c08460aea3a3a9a20191c4e576748b86d00"
+  },
+  {
+    "file": "media/walkerhill-1aed1fbc0bb9.jpg",
+    "bytes": 52216,
+    "sha256": "2c6b517dba5f6ccda92c6217182f57ffa1088569f94d0ffe89979bfaa5b62bd3"
+  },
+  {
+    "file": "media/walkerhill-3122ca0a97a2.jpg",
+    "bytes": 239993,
+    "sha256": "4eee46a6e9d587316dbbc125a04e17afdf3c57a0ce56f9a39fe3d38c8c64fe78"
+  },
+  {
+    "file": "media/walkerhill-e03568ca8a07.jpg",
+    "bytes": 91370,
+    "sha256": "f7c0e08cdc9650bd64880aab9bfc64dd7c853ab0ca361df9d4b8a37ebccea9d5"
+  },
+  {
+    "file": "media/brand-logo.png",
+    "bytes": 8345,
+    "sha256": "e20f4bbded0fe9f43ef5f7c92a740f1f44ad1c7e545b68019d713231a0cc8736"
+  }
+]

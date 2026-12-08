@@ -1,0 +1,998 @@
+[
+  {
+    "code": "AD",
+    "fallback": "Andorra"
+  },
+  {
+    "code": "AE",
+    "fallback": "United Arab Emirates"
+  },
+  {
+    "code": "AF",
+    "fallback": "Afghanistan"
+  },
+  {
+    "code": "AG",
+    "fallback": "Antigua and Barbuda"
+  },
+  {
+    "code": "AI",
+    "fallback": "Anguilla"
+  },
+  {
+    "code": "AL",
+    "fallback": "Albania"
+  },
+  {
+    "code": "AM",
+    "fallback": "Armenia"
+  },
+  {
+    "code": "AO",
+    "fallback": "Angola"
+  },
+  {
+    "code": "AQ",
+    "fallback": "Antarctica"
+  },
+  {
+    "code": "AR",
+    "fallback": "Argentina"
+  },
+  {
+    "code": "AS",
+    "fallback": "American Samoa"
+  },
+  {
+    "code": "AT",
+    "fallback": "Austria"
+  },
+  {
+    "code": "AU",
+    "fallback": "Australia"
+  },
+  {
+    "code": "AW",
+    "fallback": "Aruba"
+  },
+  {
+    "code": "AX",
+    "fallback": "Åland Islands"
+  },
+  {
+    "code": "AZ",
+    "fallback": "Azerbaijan"
+  },
+  {
+    "code": "BA",
+    "fallback": "Bosnia and Herzegovina"
+  },
+  {
+    "code": "BB",
+    "fallback": "Barbados"
+  },
+  {
+    "code": "BD",
+    "fallback": "Bangladesh"
+  },
+  {
+    "code": "BE",
+    "fallback": "Belgium"
+  },
+  {
+    "code": "BF",
+    "fallback": "Burkina Faso"
+  },
+  {
+    "code": "BG",
+    "fallback": "Bulgaria"
+  },
+  {
+    "code": "BH",
+    "fallback": "Bahrain"
+  },
+  {
+    "code": "BI",
+    "fallback": "Burundi"
+  },
+  {
+    "code": "BJ",
+    "fallback": "Benin"
+  },
+  {
+    "code": "BL",
+    "fallback": "Saint Barthélemy"
+  },
+  {
+    "code": "BM",
+    "fallback": "Bermuda"
+  },
+  {
+    "code": "BN",
+    "fallback": "Brunei Darussalam"
+  },
+  {
+    "code": "BO",
+    "fallback": "Bolivia, Plurinational State of"
+  },
+  {
+    "code": "BQ",
+    "fallback": "Bonaire, Sint Eustatius and Saba"
+  },
+  {
+    "code": "BR",
+    "fallback": "Brazil"
+  },
+  {
+    "code": "BS",
+    "fallback": "Bahamas"
+  },
+  {
+    "code": "BT",
+    "fallback": "Bhutan"
+  },
+  {
+    "code": "BV",
+    "fallback": "Bouvet Island"
+  },
+  {
+    "code": "BW",
+    "fallback": "Botswana"
+  },
+  {
+    "code": "BY",
+    "fallback": "Belarus"
+  },
+  {
+    "code": "BZ",
+    "fallback": "Belize"
+  },
+  {
+    "code": "CA",
+    "fallback": "Canada"
+  },
+  {
+    "code": "CC",
+    "fallback": "Cocos (Keeling) Islands"
+  },
+  {
+    "code": "CD",
+    "fallback": "Congo, The Democratic Republic of the"
+  },
+  {
+    "code": "CF",
+    "fallback": "Central African Republic"
+  },
+  {
+    "code": "CG",
+    "fallback": "Congo"
+  },
+  {
+    "code": "CH",
+    "fallback": "Switzerland"
+  },
+  {
+    "code": "CI",
+    "fallback": "Côte d'Ivoire"
+  },
+  {
+    "code": "CK",
+    "fallback": "Cook Islands"
+  },
+  {
+    "code": "CL",
+    "fallback": "Chile"
+  },
+  {
+    "code": "CM",
+    "fallback": "Cameroon"
+  },
+  {
+    "code": "CN",
+    "fallback": "China"
+  },
+  {
+    "code": "CO",
+    "fallback": "Colombia"
+  },
+  {
+    "code": "CR",
+    "fallback": "Costa Rica"
+  },
+  {
+    "code": "CU",
+    "fallback": "Cuba"
+  },
+  {
+    "code": "CV",
+    "fallback": "Cabo Verde"
+  },
+  {
+    "code": "CW",
+    "fallback": "Curaçao"
+  },
+  {
+    "code": "CX",
+    "fallback": "Christmas Island"
+  },
+  {
+    "code": "CY",
+    "fallback": "Cyprus"
+  },
+  {
+    "code": "CZ",
+    "fallback": "Czechia"
+  },
+  {
+    "code": "DE",
+    "fallback": "Germany"
+  },
+  {
+    "code": "DJ",
+    "fallback": "Djibouti"
+  },
+  {
+    "code": "DK",
+    "fallback": "Denmark"
+  },
+  {
+    "code": "DM",
+    "fallback": "Dominica"
+  },
+  {
+    "code": "DO",
+    "fallback": "Dominican Republic"
+  },
+  {
+    "code": "DZ",
+    "fallback": "Algeria"
+  },
+  {
+    "code": "EC",
+    "fallback": "Ecuador"
+  },
+  {
+    "code": "EE",
+    "fallback": "Estonia"
+  },
+  {
+    "code": "EG",
+    "fallback": "Egypt"
+  },
+  {
+    "code": "EH",
+    "fallback": "Western Sahara"
+  },
+  {
+    "code": "ER",
+    "fallback": "Eritrea"
+  },
+  {
+    "code": "ES",
+    "fallback": "Spain"
+  },
+  {
+    "code": "ET",
+    "fallback": "Ethiopia"
+  },
+  {
+    "code": "FI",
+    "fallback": "Finland"
+  },
+  {
+    "code": "FJ",
+    "fallback": "Fiji"
+  },
+  {
+    "code": "FK",
+    "fallback": "Falkland Islands (Malvinas)"
+  },
+  {
+    "code": "FM",
+    "fallback": "Micronesia, Federated States of"
+  },
+  {
+    "code": "FO",
+    "fallback": "Faroe Islands"
+  },
+  {
+    "code": "FR",
+    "fallback": "France"
+  },
+  {
+    "code": "GA",
+    "fallback": "Gabon"
+  },
+  {
+    "code": "GB",
+    "fallback": "United Kingdom"
+  },
+  {
+    "code": "GD",
+    "fallback": "Grenada"
+  },
+  {
+    "code": "GE",
+    "fallback": "Georgia"
+  },
+  {
+    "code": "GF",
+    "fallback": "French Guiana"
+  },
+  {
+    "code": "GG",
+    "fallback": "Guernsey"
+  },
+  {
+    "code": "GH",
+    "fallback": "Ghana"
+  },
+  {
+    "code": "GI",
+    "fallback": "Gibraltar"
+  },
+  {
+    "code": "GL",
+    "fallback": "Greenland"
+  },
+  {
+    "code": "GM",
+    "fallback": "Gambia"
+  },
+  {
+    "code": "GN",
+    "fallback": "Guinea"
+  },
+  {
+    "code": "GP",
+    "fallback": "Guadeloupe"
+  },
+  {
+    "code": "GQ",
+    "fallback": "Equatorial Guinea"
+  },
+  {
+    "code": "GR",
+    "fallback": "Greece"
+  },
+  {
+    "code": "GS",
+    "fallback": "South Georgia and the South Sandwich Islands"
+  },
+  {
+    "code": "GT",
+    "fallback": "Guatemala"
+  },
+  {
+    "code": "GU",
+    "fallback": "Guam"
+  },
+  {
+    "code": "GW",
+    "fallback": "Guinea-Bissau"
+  },
+  {
+    "code": "GY",
+    "fallback": "Guyana"
+  },
+  {
+    "code": "HK",
+    "fallback": "Hong Kong"
+  },
+  {
+    "code": "HM",
+    "fallback": "Heard Island and McDonald Islands"
+  },
+  {
+    "code": "HN",
+    "fallback": "Honduras"
+  },
+  {
+    "code": "HR",
+    "fallback": "Croatia"
+  },
+  {
+    "code": "HT",
+    "fallback": "Haiti"
+  },
+  {
+    "code": "HU",
+    "fallback": "Hungary"
+  },
+  {
+    "code": "ID",
+    "fallback": "Indonesia"
+  },
+  {
+    "code": "IE",
+    "fallback": "Ireland"
+  },
+  {
+    "code": "IL",
+    "fallback": "Israel"
+  },
+  {
+    "code": "IM",
+    "fallback": "Isle of Man"
+  },
+  {
+    "code": "IN",
+    "fallback": "India"
+  },
+  {
+    "code": "IO",
+    "fallback": "British Indian Ocean Territory"
+  },
+  {
+    "code": "IQ",
+    "fallback": "Iraq"
+  },
+  {
+    "code": "IR",
+    "fallback": "Iran, Islamic Republic of"
+  },
+  {
+    "code": "IS",
+    "fallback": "Iceland"
+  },
+  {
+    "code": "IT",
+    "fallback": "Italy"
+  },
+  {
+    "code": "JE",
+    "fallback": "Jersey"
+  },
+  {
+    "code": "JM",
+    "fallback": "Jamaica"
+  },
+  {
+    "code": "JO",
+    "fallback": "Jordan"
+  },
+  {
+    "code": "JP",
+    "fallback": "Japan"
+  },
+  {
+    "code": "KE",
+    "fallback": "Kenya"
+  },
+  {
+    "code": "KG",
+    "fallback": "Kyrgyzstan"
+  },
+  {
+    "code": "KH",
+    "fallback": "Cambodia"
+  },
+  {
+    "code": "KI",
+    "fallback": "Kiribati"
+  },
+  {
+    "code": "KM",
+    "fallback": "Comoros"
+  },
+  {
+    "code": "KN",
+    "fallback": "Saint Kitts and Nevis"
+  },
+  {
+    "code": "KP",
+    "fallback": "Korea, Democratic People's Republic of"
+  },
+  {
+    "code": "KR",
+    "fallback": "Korea, Republic of"
+  },
+  {
+    "code": "KW",
+    "fallback": "Kuwait"
+  },
+  {
+    "code": "KY",
+    "fallback": "Cayman Islands"
+  },
+  {
+    "code": "KZ",
+    "fallback": "Kazakhstan"
+  },
+  {
+    "code": "LA",
+    "fallback": "Lao People's Democratic Republic"
+  },
+  {
+    "code": "LB",
+    "fallback": "Lebanon"
+  },
+  {
+    "code": "LC",
+    "fallback": "Saint Lucia"
+  },
+  {
+    "code": "LI",
+    "fallback": "Liechtenstein"
+  },
+  {
+    "code": "LK",
+    "fallback": "Sri Lanka"
+  },
+  {
+    "code": "LR",
+    "fallback": "Liberia"
+  },
+  {
+    "code": "LS",
+    "fallback": "Lesotho"
+  },
+  {
+    "code": "LT",
+    "fallback": "Lithuania"
+  },
+  {
+    "code": "LU",
+    "fallback": "Luxembourg"
+  },
+  {
+    "code": "LV",
+    "fallback": "Latvia"
+  },
+  {
+    "code": "LY",
+    "fallback": "Libya"
+  },
+  {
+    "code": "MA",
+    "fallback": "Morocco"
+  },
+  {
+    "code": "MC",
+    "fallback": "Monaco"
+  },
+  {
+    "code": "MD",
+    "fallback": "Moldova, Republic of"
+  },
+  {
+    "code": "ME",
+    "fallback": "Montenegro"
+  },
+  {
+    "code": "MF",
+    "fallback": "Saint Martin (French part)"
+  },
+  {
+    "code": "MG",
+    "fallback": "Madagascar"
+  },
+  {
+    "code": "MH",
+    "fallback": "Marshall Islands"
+  },
+  {
+    "code": "MK",
+    "fallback": "North Macedonia"
+  },
+  {
+    "code": "ML",
+    "fallback": "Mali"
+  },
+  {
+    "code": "MM",
+    "fallback": "Myanmar"
+  },
+  {
+    "code": "MN",
+    "fallback": "Mongolia"
+  },
+  {
+    "code": "MO",
+    "fallback": "Macao"
+  },
+  {
+    "code": "MP",
+    "fallback": "Northern Mariana Islands"
+  },
+  {
+    "code": "MQ",
+    "fallback": "Martinique"
+  },
+  {
+    "code": "MR",
+    "fallback": "Mauritania"
+  },
+  {
+    "code": "MS",
+    "fallback": "Montserrat"
+  },
+  {
+    "code": "MT",
+    "fallback": "Malta"
+  },
+  {
+    "code": "MU",
+    "fallback": "Mauritius"
+  },
+  {
+    "code": "MV",
+    "fallback": "Maldives"
+  },
+  {
+    "code": "MW",
+    "fallback": "Malawi"
+  },
+  {
+    "code": "MX",
+    "fallback": "Mexico"
+  },
+  {
+    "code": "MY",
+    "fallback": "Malaysia"
+  },
+  {
+    "code": "MZ",
+    "fallback": "Mozambique"
+  },
+  {
+    "code": "NA",
+    "fallback": "Namibia"
+  },
+  {
+    "code": "NC",
+    "fallback": "New Caledonia"
+  },
+  {
+    "code": "NE",
+    "fallback": "Niger"
+  },
+  {
+    "code": "NF",
+    "fallback": "Norfolk Island"
+  },
+  {
+    "code": "NG",
+    "fallback": "Nigeria"
+  },
+  {
+    "code": "NI",
+    "fallback": "Nicaragua"
+  },
+  {
+    "code": "NL",
+    "fallback": "Netherlands"
+  },
+  {
+    "code": "NO",
+    "fallback": "Norway"
+  },
+  {
+    "code": "NP",
+    "fallback": "Nepal"
+  },
+  {
+    "code": "NR",
+    "fallback": "Nauru"
+  },
+  {
+    "code": "NU",
+    "fallback": "Niue"
+  },
+  {
+    "code": "NZ",
+    "fallback": "New Zealand"
+  },
+  {
+    "code": "OM",
+    "fallback": "Oman"
+  },
+  {
+    "code": "PA",
+    "fallback": "Panama"
+  },
+  {
+    "code": "PE",
+    "fallback": "Peru"
+  },
+  {
+    "code": "PF",
+    "fallback": "French Polynesia"
+  },
+  {
+    "code": "PG",
+    "fallback": "Papua New Guinea"
+  },
+  {
+    "code": "PH",
+    "fallback": "Philippines"
+  },
+  {
+    "code": "PK",
+    "fallback": "Pakistan"
+  },
+  {
+    "code": "PL",
+    "fallback": "Poland"
+  },
+  {
+    "code": "PM",
+    "fallback": "Saint Pierre and Miquelon"
+  },
+  {
+    "code": "PN",
+    "fallback": "Pitcairn"
+  },
+  {
+    "code": "PR",
+    "fallback": "Puerto Rico"
+  },
+  {
+    "code": "PS",
+    "fallback": "Palestine, State of"
+  },
+  {
+    "code": "PT",
+    "fallback": "Portugal"
+  },
+  {
+    "code": "PW",
+    "fallback": "Palau"
+  },
+  {
+    "code": "PY",
+    "fallback": "Paraguay"
+  },
+  {
+    "code": "QA",
+    "fallback": "Qatar"
+  },
+  {
+    "code": "RE",
+    "fallback": "Réunion"
+  },
+  {
+    "code": "RO",
+    "fallback": "Romania"
+  },
+  {
+    "code": "RS",
+    "fallback": "Serbia"
+  },
+  {
+    "code": "RU",
+    "fallback": "Russian Federation"
+  },
+  {
+    "code": "RW",
+    "fallback": "Rwanda"
+  },
+  {
+    "code": "SA",
+    "fallback": "Saudi Arabia"
+  },
+  {
+    "code": "SB",
+    "fallback": "Solomon Islands"
+  },
+  {
+    "code": "SC",
+    "fallback": "Seychelles"
+  },
+  {
+    "code": "SD",
+    "fallback": "Sudan"
+  },
+  {
+    "code": "SE",
+    "fallback": "Sweden"
+  },
+  {
+    "code": "SG",
+    "fallback": "Singapore"
+  },
+  {
+    "code": "SH",
+    "fallback": "Saint Helena, Ascension and Tristan da Cunha"
+  },
+  {
+    "code": "SI",
+    "fallback": "Slovenia"
+  },
+  {
+    "code": "SJ",
+    "fallback": "Svalbard and Jan Mayen"
+  },
+  {
+    "code": "SK",
+    "fallback": "Slovakia"
+  },
+  {
+    "code": "SL",
+    "fallback": "Sierra Leone"
+  },
+  {
+    "code": "SM",
+    "fallback": "San Marino"
+  },
+  {
+    "code": "SN",
+    "fallback": "Senegal"
+  },
+  {
+    "code": "SO",
+    "fallback": "Somalia"
+  },
+  {
+    "code": "SR",
+    "fallback": "Suriname"
+  },
+  {
+    "code": "SS",
+    "fallback": "South Sudan"
+  },
+  {
+    "code": "ST",
+    "fallback": "Sao Tome and Principe"
+  },
+  {
+    "code": "SV",
+    "fallback": "El Salvador"
+  },
+  {
+    "code": "SX",
+    "fallback": "Sint Maarten (Dutch part)"
+  },
+  {
+    "code": "SY",
+    "fallback": "Syrian Arab Republic"
+  },
+  {
+    "code": "SZ",
+    "fallback": "Eswatini"
+  },
+  {
+    "code": "TC",
+    "fallback": "Turks and Caicos Islands"
+  },
+  {
+    "code": "TD",
+    "fallback": "Chad"
+  },
+  {
+    "code": "TF",
+    "fallback": "French Southern Territories"
+  },
+  {
+    "code": "TG",
+    "fallback": "Togo"
+  },
+  {
+    "code": "TH",
+    "fallback": "Thailand"
+  },
+  {
+    "code": "TJ",
+    "fallback": "Tajikistan"
+  },
+  {
+    "code": "TK",
+    "fallback": "Tokelau"
+  },
+  {
+    "code": "TL",
+    "fallback": "Timor-Leste"
+  },
+  {
+    "code": "TM",
+    "fallback": "Turkmenistan"
+  },
+  {
+    "code": "TN",
+    "fallback": "Tunisia"
+  },
+  {
+    "code": "TO",
+    "fallback": "Tonga"
+  },
+  {
+    "code": "TR",
+    "fallback": "Türkiye"
+  },
+  {
+    "code": "TT",
+    "fallback": "Trinidad and Tobago"
+  },
+  {
+    "code": "TV",
+    "fallback": "Tuvalu"
+  },
+  {
+    "code": "TW",
+    "fallback": "Taiwan, Province of China"
+  },
+  {
+    "code": "TZ",
+    "fallback": "Tanzania, United Republic of"
+  },
+  {
+    "code": "UA",
+    "fallback": "Ukraine"
+  },
+  {
+    "code": "UG",
+    "fallback": "Uganda"
+  },
+  {
+    "code": "UM",
+    "fallback": "United States Minor Outlying Islands"
+  },
+  {
+    "code": "US",
+    "fallback": "United States"
+  },
+  {
+    "code": "UY",
+    "fallback": "Uruguay"
+  },
+  {
+    "code": "UZ",
+    "fallback": "Uzbekistan"
+  },
+  {
+    "code": "VA",
+    "fallback": "Holy See (Vatican City State)"
+  },
+  {
+    "code": "VC",
+    "fallback": "Saint Vincent and the Grenadines"
+  },
+  {
+    "code": "VE",
+    "fallback": "Venezuela, Bolivarian Republic of"
+  },
+  {
+    "code": "VG",
+    "fallback": "Virgin Islands, British"
+  },
+  {
+    "code": "VI",
+    "fallback": "Virgin Islands, U.S."
+  },
+  {
+    "code": "VN",
+    "fallback": "Viet Nam"
+  },
+  {
+    "code": "VU",
+    "fallback": "Vanuatu"
+  },
+  {
+    "code": "WF",
+    "fallback": "Wallis and Futuna"
+  },
+  {
+    "code": "WS",
+    "fallback": "Samoa"
+  },
+  {
+    "code": "YE",
+    "fallback": "Yemen"
+  },
+  {
+    "code": "YT",
+    "fallback": "Mayotte"
+  },
+  {
+    "code": "ZA",
+    "fallback": "South Africa"
+  },
+  {
+    "code": "ZM",
+    "fallback": "Zambia"
+  },
+  {
+    "code": "ZW",
+    "fallback": "Zimbabwe"
+  }
+]

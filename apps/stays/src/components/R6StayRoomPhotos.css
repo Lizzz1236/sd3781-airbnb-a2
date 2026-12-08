@@ -1,0 +1,112 @@
+.stay-app .room-descriptions.stay-room-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 16px;
+  align-items: start;
+}
+
+.stay-app .stay-room-layout > article {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: transparent;
+}
+
+.stay-app .stay-room-layout > .standalone-space-reference {
+  grid-column: 1 / -1;
+}
+
+.stay-app .room-descriptions article:has(> .stay-room-photo, > .space-reference-gallery) > h3 {
+  margin-bottom: 0;
+}
+
+.stay-app .room-descriptions article > :is(.stay-room-photo, .space-reference-gallery--bare) {
+  margin: 14px 0 0;
+}
+
+.stay-app .room-descriptions :is(.stay-room-photo, .space-reference-gallery) + p {
+  margin: 14px 0 0;
+}
+
+.stay-app .stay-room-photo-button {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--stay-photo-radius);
+  box-shadow: none;
+  overflow: hidden;
+  cursor: zoom-in;
+  background: transparent;
+}
+
+.stay-app .stay-room-photo-button > img,
+.stay-app .stay-room-photo-button > .image-fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  max-height: 210px;
+  object-fit: cover;
+  border-radius: inherit;
+}
+
+.stay-app .stay-room-photo-button:focus-visible {
+  outline: 3px solid var(--pink, #b93865);
+  outline-offset: 4px;
+}
+
+/* All six room previews share the bedroom thumbnail ratio. Dialogs keep the original image. */
+.stay-app .stay-room-layout [data-room] :is(.stay-room-photo-button, .space-reference-enlarge) {
+  aspect-ratio: 16 / 10;
+  max-height: 210px;
+}
+.stay-app .stay-room-layout [data-room] :is(.stay-room-photo-button, .space-reference-enlarge) > :is(img, .image-fallback) {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Align headings, photos and captions by row, not by each individual card. */
+@media (min-width: 481px) {
+  .stay-app .room-descriptions.stay-room-layout {
+    row-gap: 0;
+    align-items: stretch;
+  }
+  .stay-app .stay-room-layout > [data-room] {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: span 3;
+    row-gap: 0;
+    align-items: stretch;
+    padding-bottom: 28px;
+  }
+  .stay-app .stay-room-layout > [data-room] > h3 {
+    grid-row: 1;
+  }
+  .stay-app .stay-room-layout > [data-room] > :is(figure, .space-reference-gallery) {
+    grid-row: 2;
+    align-self: start;
+  }
+  .stay-app .stay-room-layout > [data-room] > p {
+    grid-row: 3;
+  }
+}
+
+@media (min-width: 1100px) {
+  .stay-app .room-descriptions.stay-room-layout {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .stay-app .room-descriptions.stay-room-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

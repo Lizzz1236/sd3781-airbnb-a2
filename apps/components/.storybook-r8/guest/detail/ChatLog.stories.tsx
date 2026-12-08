@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { ChatLog, ChatConversationInfo } from "@guest/components/R6Chat";
+import { apartment, hotel, savedMessages } from "./fixtures";
+const meta = { title: "Guest site/Listing Detail/Chat/Conversation log", component: ChatLog, subcomponents: { ChatConversationInfo }, tags: ["autodocs"], args: { s: apartment, messages: [] }, decorators: [Story => <section className="chat-card"><Story /></section>] } satisfies Meta<typeof ChatLog>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const EmptyLog: Story = { name: "Empty log with property context" };
+export const SavedMessages: Story = { name: "Locally saved messages", args: { messages: savedMessages } };
+export const LongConversation: Story = { name: "Scrollable local conversation", args: { messages: Array.from({ length: 15 }, (_, index) => ({ ...savedMessages[index % 2]!, id: "long-" + index })) } };
+export const ContactInfoFallback: Story = { name: "Contact information awaiting verification", args: { s: { ...hotel, hostNote: "" } } };

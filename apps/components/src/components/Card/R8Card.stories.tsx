@@ -24,7 +24,7 @@ function listingButton(root: HTMLElement | null, id: string) {
 
 /** Open the existing local three-page R8 preview, not a story-specific detail UI. */
 function detailUrl(id: string) {
-  const url = new URL("r8-stays.html", window.location.href);
+  const url = new URL("guest-app/index.html", window.location.href);
   url.hash = `detail/${id}/overview`;
   return url.href;
 }
@@ -110,7 +110,7 @@ function ListingCardLab({
             >
               <span aria-hidden="true">←</span> Back to cards
             </button>
-            <span className="r8-card-lab__detail-note">Original R8 site preview</span>
+            <span className="r8-card-lab__detail-note">Guest website preview</span>
           </div>
           <iframe
             className="r8-card-lab__frame"

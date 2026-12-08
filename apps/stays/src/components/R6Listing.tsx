@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   ArrowRight,
   Check,
@@ -191,7 +191,7 @@ export function PhotoDialog({
 }) {
   const [at, setAt] = useState(index),
     d = useRef<HTMLDialogElement>(null);
-  const p = photos[at] || photos[0];
+  const p = photos[at] || photos[0]!;
   useEffect(() => {
     const from = document.activeElement as HTMLElement;
     d.current?.showModal();
@@ -260,12 +260,14 @@ export function ListingDetail({
   s,
   tab,
   trip,
+  uploadStorageId = s.id,
 }: {
   s: CatalogStay;
   tab: string;
   trip: Trip;
+  uploadStorageId?: string;
 }) {
-  const uploads = useRoomUploads(s.id),
+  const uploads = useRoomUploads(uploadStorageId),
     editor = useRef<HTMLDialogElement>(null);
   const [view, setView] = useState<number | null>(null);
   const base = (s.gallery || []).filter(p => p.src);
@@ -288,7 +290,7 @@ export function ListingDetail({
   const inlineRoomPhotos = new Map<string, GalleryPhoto>();
   if (isStay2572) {
     // Designer room assignments, not operator verification; original labels remain intact.
-    const placements = [
+    const placements: [string, string][] = [
       ["Bedroom 1", "Bedroom — front view"],
       ["Bedroom 2", "Bedroom — side view"],
       ["Living room and window nook", "Living room · window nook"],
@@ -320,69 +322,13 @@ export function ListingDetail({
     isStay2572 && movedPhotos.size
       ? []
       : s.photoNeeds || [];
-  const tabs = [
-    ["overview", "Overview"],
-    ["rooms", "Rooms & spaces"],
-    ["amenities", "Amenities"],
-    ["location", "Location"],
-    ["host", "Host / operator"],
-  ];
-  function tiles(list: GalleryPhoto[]) {
-    return (
-      <div className="rooms-grid">
-        {list.map(p => (
-          <button
-            key={p.src + "-" + p.label}
-            className="room-tile"
-            onClick={() => setView(gallery.indexOf(p))}
-          >
-            <PropertyImage src={p.src} alt={p.alt} />
-            <span>{p.label}</span>
-            {!isStay2572 && (
-              <small>
-                {p.author} · {p.license}
-              </small>
-            )}
-          </button>
-        ))}
-      </div>
-    );
-  }
   return (
     <>
-      <div className="title-line">
-        <div>
-          <span className="eyebrow">{(s.typeLabel || s.style).toUpperCase()}</span>
-          <h1>{s.name}</h1>
-          <p className="muted">
-            <MapPin size={15} />
-            {s.city}, {s.country}
-          </p>
-        </div>
-      </div>
-      {tab === "overview" && (
-        <div className={"r6-hero r6-mosaic count-" + Math.min(3,base.length)}>
-          {base.length ? base.slice(0,3).map((p,i) => (
-            <button key={p.src} aria-label={"Enlarge " + p.label} onClick={() => setView(i)}>
-              <PropertyImage src={p.src} alt={p.alt} className="single-hero" />
-              <span className="mosaic-caption">{p.label}</span>
-            </button>
-          )) : <PropertyImage src={s.photo} alt={s.photoAlt} className="single-hero" />}
-        </div>
-      )}
+      <ListingTitle s={s} />
+      {tab === "overview" && <ListingPhotoHero s={s} photos={base} onEnlarge={setView} />}
       <div className="detail-body">
         <div className="detail-main">
-          <nav className="tabs" aria-label="Listing sections">
-            {tabs.map(([key, label]) => (
-              <a
-                key={key}
-                href={detailLink(s, key)}
-                aria-current={tab === key ? "page" : undefined}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
+          <ListingTabs s={s} tab={tab} />
           {tab === "rooms" ? (
             <section>
               <h2>Rooms & spaces</h2>
@@ -395,60 +341,18 @@ export function ListingDetail({
                 {Array.from(
                   spaceReferences.standalone,
                   ([spaceName, references]) => (
-                    <article
-                      className="standalone-space-reference"
-                      key={spaceName}
-                      data-testid="standalone-space-reference"
-                      data-space={spaceName}
-                    >
-                      <h3>{spaceName}</h3>
-                      <SpaceReferenceGallery
-                        key={s.id + "-" + spaceName}
-                        spaceName={spaceName}
-                        references={references}
-                      />
-                    </article>
+                    <StandaloneSpaceReference key={spaceName} s={s} spaceName={spaceName} references={references} />
                   )
                 )}
                 {s.rooms?.length ? (
                   s.rooms.map(r => {
                     const photo = inlineRoomPhotos.get(r.name);
                     return (
-                      <article
-                        key={r.name}
-                        className="room-description"
-                        data-room={r.name}
-                        data-room-photo-placement={photo ? "catalog" : undefined}
-                      >
-                        <h3>{r.name}</h3>
-                        {photo && (
-                          <figure className="stay-room-photo">
-                            <button
-                              type="button"
-                              className="room-tile stay-room-photo-button"
-                              data-testid="stay-room-photo"
-                              data-photo-label={photo.label}
-                              data-gallery-index={gallery.indexOf(photo)}
-                              aria-label={"Enlarge " + photo.label}
-                              aria-haspopup="dialog"
-                              onClick={() => setView(gallery.indexOf(photo))}
-                            >
-                              <PropertyImage src={photo.src} alt={photo.alt} />
-                            </button>
-                          </figure>
-                        )}
-                        <SpaceReferenceGallery
-                          key={s.id + "-" + r.name}
-                          spaceName={r.name}
-                          references={spaceReferences.matched.get(r.name) || []}
-                        />
-                        <p>{r.description}</p>
-                        {r.sourceUrl && !officialBedroomUrls.has(safeUrl(r.sourceUrl)) && (
-                          <External url={r.sourceUrl}>
-                            Official room page
-                          </External>
-                        )}
-                      </article>
+                      <RoomCard key={r.name} s={s} room={r} photo={photo}
+                        galleryIndex={photo ? gallery.indexOf(photo) : -1}
+                        references={spaceReferences.matched.get(r.name) || []}
+                        showSource={!!r.sourceUrl && !officialBedroomUrls.has(safeUrl(r.sourceUrl))}
+                        onEnlarge={setView} />
                     );
                   })
                 ) : (
@@ -458,10 +362,160 @@ export function ListingDetail({
               {roomPhotos.length > 0 && (
                 <>
                   <h3>Bedrooms & interiors</h3>
-                  {tiles(roomPhotos)}
+                  <RoomPhotoTiles s={s} photos={roomPhotos} gallery={gallery} onEnlarge={setView} />
                 </>
               )}
-              {needs.length > 0 && (
+              <RoomPhotoNeeds needs={needs} />
+              {otherPhotos.length > 0 && (
+                <>
+                  <h3>Other spaces</h3>
+                  <RoomPhotoTiles s={s} photos={otherPhotos} gallery={gallery} onEnlarge={setView} />
+                </>
+              )}
+              <MoreRoomPhotos s={s} galleryUrl={galleryUrl || ""} showGallery={!officialBedroomUrls.has(galleryUrl)} onAdd={() => editor.current?.showModal()} />
+            </section>
+          ) : tab === "amenities" ? (
+            <ListingAmenities s={s} />
+          ) : tab === "location" ? (
+            <Address s={s} />
+          ) : tab === "host" ? (
+            <ListingHostPanel s={s} />
+          ) : (
+            <ListingOverview s={s} trip={trip} />
+          )}
+        </div>
+        <ReserveCard s={s} trip={trip} />
+      </div>
+      <RoomPhotosDialog s={s} storageId={uploadStorageId} dialogRef={editor} />
+      {view !== null && gallery.length > 0 && (
+        <PhotoDialog
+          s={s}
+          photos={gallery}
+          index={view}
+          close={() => setView(null)}
+        />
+      )}
+    </>
+  );
+}
+
+/** Shared production detail sections; stories render these same components. */
+export function ListingTitle({ s }: { s: CatalogStay }) {
+  return (
+      <div className="title-line">
+        <div>
+          <span className="eyebrow">{(s.typeLabel || s.style).toUpperCase()}</span>
+          <h1>{s.name}</h1>
+          <p className="muted">
+            <MapPin size={15} />
+            {s.city}, {s.country}
+          </p>
+        </div>
+      </div>
+  );
+}
+
+export function ListingPhotoHero({ s, photos, onEnlarge }: { s: CatalogStay; photos: GalleryPhoto[]; onEnlarge: (index: number) => void }) {
+  return (
+        <div className={"r6-hero r6-mosaic count-" + Math.min(3,photos.length)}>
+          {photos.length ? photos.slice(0,3).map((p,i) => (
+            <button key={p.src} aria-label={"Enlarge " + p.label} onClick={() => onEnlarge(i)}>
+              <PropertyImage src={p.src} alt={p.alt} className="single-hero" />
+              <span className="mosaic-caption">{p.label}</span>
+            </button>
+          )) : <PropertyImage src={s.photo} alt={s.photoAlt} className="single-hero" />}
+        </div>
+  );
+}
+
+export function ListingTabs({ s, tab }: { s: CatalogStay; tab: string }) {
+  return (
+          <nav className="tabs" aria-label="Listing sections">
+            {listingTabs.map(([key, label]) => (
+              <a
+                key={key}
+                href={detailLink(s, key)}
+                aria-current={tab === key ? "page" : undefined}
+              >
+                {label}
+              </a>
+            ))}
+          </nav>
+  );
+}
+
+const listingTabs = [
+    ["overview", "Overview"],
+    ["rooms", "Rooms & spaces"],
+    ["amenities", "Amenities"],
+    ["location", "Location"],
+    ["host", "Host / operator"],
+  ];
+
+export function RoomPhotoTiles({ s, photos, gallery = photos, onEnlarge }: { s: CatalogStay; photos: GalleryPhoto[]; gallery?: GalleryPhoto[]; onEnlarge: (index: number) => void }) {
+  return (
+      <div className="rooms-grid">
+        {photos.map(p => (
+          <button
+            key={p.src + "-" + p.label}
+            className="room-tile"
+            onClick={() => onEnlarge(gallery.indexOf(p))}
+          >
+            <PropertyImage src={p.src} alt={p.alt} />
+            <span>{p.label}</span>
+            {s.id !== "stay2572" && (
+              <small>
+                {p.author} · {p.license}
+              </small>
+            )}
+          </button>
+        ))}
+      </div>
+  );
+}
+
+export function RoomCard({ s, room, photo, galleryIndex = -1, references = [], showSource = true, onEnlarge }: { s: CatalogStay; room: CatalogStay["rooms"][number]; photo?: GalleryPhoto; galleryIndex?: number; references?: import("../lib/r6Catalog").SpaceReference[]; showSource?: boolean; onEnlarge: (index: number) => void }) {
+  return (
+                      <article
+                        className="room-description"
+                        data-room={room.name}
+                        data-room-photo-placement={photo ? "catalog" : undefined}
+                      >
+                        <h3>{room.name}</h3>
+                        {photo && (
+                          <figure className="stay-room-photo">
+                            <button
+                              type="button"
+                              className="room-tile stay-room-photo-button"
+                              data-testid="stay-room-photo"
+                              data-photo-label={photo.label}
+                              data-gallery-index={galleryIndex}
+                              aria-label={"Enlarge " + photo.label}
+                              aria-haspopup="dialog"
+                              onClick={() => onEnlarge(galleryIndex)}
+                            >
+                              <PropertyImage src={photo.src} alt={photo.alt} />
+                            </button>
+                          </figure>
+                        )}
+                        <SpaceReferenceGallery
+                          key={s.id + "-" + room.name}
+                          spaceName={room.name}
+                          references={references}
+                        />
+                        <p>{room.description}</p>
+                        {room.sourceUrl && showSource && (
+                          <External url={room.sourceUrl}>
+                            Official room page
+                          </External>
+                        )}
+                      </article>
+  );
+}
+
+export function RoomPhotoNeeds({ needs }: { needs: string[] }) {
+  return (
+              needs.length > 0 ? (
                 <div className="photo-needs">
                   {needs.map(need => (
                     <p key={need}>
@@ -469,20 +523,19 @@ export function ListingDetail({
                     </p>
                   ))}
                 </div>
-              )}
-              {otherPhotos.length > 0 && (
-                <>
-                  <h3>Other spaces</h3>
-                  {tiles(otherPhotos)}
-                </>
-              )}
+              ) : null
+  );
+}
+
+export function MoreRoomPhotos({ s, galleryUrl, showGallery = true, onAdd }: { s: CatalogStay; galleryUrl: string; showGallery?: boolean; onAdd: () => void }) {
+  return (
               <div className="more-photos">
                 <h3>More photos</h3>
                 <p>
                   Add photos you have permission to use. They stay in this
                   browser for this property.
                 </p>
-                {!officialBedroomUrls.has(galleryUrl) && (
+                {showGallery && (
                   <External url={galleryUrl || ""}>
                     Official photo gallery
                   </External>
@@ -490,13 +543,16 @@ export function ListingDetail({
                 <button
                   className="outline"
                   aria-label={"Add room photos for " + s.name}
-                  onClick={() => editor.current?.showModal()}
+                  onClick={() => onAdd()}
                 >
                   Add room photos
                 </button>
               </div>
-            </section>
-          ) : tab === "amenities" ? (
+  );
+}
+
+export function ListingAmenities({ s }: { s: CatalogStay }) {
+  return (
             <section>
               <span className="eyebrow">AT THIS PROPERTY</span>
               <h2>Amenities & useful notes</h2>
@@ -518,9 +574,11 @@ export function ListingDetail({
               )}
               <External url={s.officialUrl}>Check official amenities</External>
             </section>
-          ) : tab === "location" ? (
-            <Address s={s} />
-          ) : tab === "host" ? (
+  );
+}
+
+export function ListingHostPanel({ s }: { s: CatalogStay }) {
+  return (
             <section>
               <span className="eyebrow">YOUR PROPERTY CONTACT</span>
               <h2>{s.operator || s.name}</h2>
@@ -541,10 +599,11 @@ export function ListingDetail({
                 </External>
               </p>
             </section>
-          ) : (
-            <section>
-              <h2>About this stay</h2>
-              <p>{s.description}</p>
+  );
+}
+
+export function HostEntry({ s }: { s: CatalogStay }) {
+  return (
               <div className="host-entry">
                 <span className="operator-icon">
                   <MessageCircle />
@@ -557,16 +616,43 @@ export function ListingDetail({
                   Message operator
                 </a>
               </div>
+  );
+}
+
+export function ListingOverview({ s, trip }: { s: CatalogStay; trip: Trip }) {
+  return (
+            <section>
+              <h2>About this stay</h2>
+              <p>{s.description}</p>
+              <HostEntry s={s} />
               <p className="small muted">
                 Your selection: {guestLabel(trip)}.
               </p>
             </section>
-          )}
-        </div>
-        <ReserveCard s={s} trip={trip} />
-      </div>
+  );
+}
+
+export function StandaloneSpaceReference({ s, spaceName, references }: { s: CatalogStay; spaceName: string; references: import("../lib/r6Catalog").SpaceReference[] }) {
+  return (
+                    <article
+                      className="standalone-space-reference"
+                      data-testid="standalone-space-reference"
+                      data-space={spaceName}
+                    >
+                      <h3>{spaceName}</h3>
+                      <SpaceReferenceGallery
+                        key={s.id + "-" + spaceName}
+                        spaceName={spaceName}
+                        references={references}
+                      />
+                    </article>
+  );
+}
+
+export function RoomPhotosDialog({ s, storageId = s.id, dialogRef }: { s: CatalogStay; storageId?: string; dialogRef: RefObject<HTMLDialogElement | null> }) {
+  return (
       <dialog
-        ref={editor}
+        ref={dialogRef}
         className="credits-dialog"
         aria-label={"Add photos for " + s.name}
       >
@@ -574,17 +660,9 @@ export function ListingDetail({
           key={s.id}
           stayId={s.id}
           stayName={s.name}
-          close={() => editor.current?.close()}
+          storageId={storageId}
+          close={() => dialogRef.current?.close()}
         />
       </dialog>
-      {view !== null && gallery.length > 0 && (
-        <PhotoDialog
-          s={s}
-          photos={gallery}
-          index={view}
-          close={() => setView(null)}
-        />
-      )}
-    </>
   );
 }

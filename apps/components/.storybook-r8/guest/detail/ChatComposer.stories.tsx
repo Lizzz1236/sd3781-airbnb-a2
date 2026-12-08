@@ -1,0 +1,25 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { fn, expect, userEvent, within } from "@storybook/test";
+import { ChatComposer } from "@guest/components/R6Chat";
+import { apartment, draftMessage } from "./fixtures";
+import { ComposerWithState } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Chat/Composer and send", component: ChatComposer, tags: ["autodocs"], args: { s: apartment, draft: "", onChange: fn(), onSend: fn() }, render: args => <ComposerWithState initialDraft={args.draft} warning={args.warning} /> } satisfies Meta<typeof ChatComposer>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const EmptyDisabled: Story = { name: "Empty composer — send disabled" };
+export const WhitespaceDisabled: Story = { name: "Whitespace-only composer — send disabled", args: { draft: "   " } };
+export const DraftReady: Story = { name: "Draft ready to send", args: { draft: draftMessage } };
+export const FilledMultiline: Story = { name: "Filled multiline composer", args: { draft: "Hello, we plan to arrive after 8 pm.\nCould you confirm the check-in arrangements?" } };
+export const StorageWarning: Story = { name: "Browser storage warning", args: { draft: draftMessage, warning: "Browser storage is unavailable. This chat lasts only while this page is open." } };
+export const SendWithKeyboard: Story = { name: "Enter sends while Shift+Enter adds a line", play: async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const input = canvas.getByRole("textbox", { name: "Your message" });
+  await expect(canvas.getByRole("button", { name: "Save message locally" })).toBeDisabled();
+  await userEvent.type(input, "Hello there");
+  await userEvent.keyboard("{Shift>}{Enter}{/Shift}Could we arrive late?");
+  await expect(input).toHaveValue("Hello there\nCould we arrive late?");
+  await userEvent.keyboard("{Enter}");
+  await expect(input).toHaveValue("");
+  await expect(canvas.getByText(/Hello there/)).toBeVisible();
+  await expect(canvas.getByRole("button", { name: "Save message locally" })).toBeDisabled();
+} };

@@ -32,7 +32,7 @@ export function groupSpaceReferences(
     const exact = rooms.find(room => spaceKey(room.name) === key);
     const named = rooms.filter(room => {
       const roomKey = spaceKey(room.name);
-      const shortName = spaceKey(room.name.split("(")[0]);
+      const shortName = spaceKey(room.name.split("(")[0]!);
       return (
         shortName === key ||
         (["anbang", "courtyard", "daecheong"].includes(key) &&
@@ -58,7 +58,7 @@ function imageDescription(reference: SpaceReference) {
     .trim() || reference.title;
 }
 
-function ReferenceImage({
+export function ReferenceImage({
   reference,
   className,
 }: {
@@ -86,7 +86,7 @@ function ReferenceImage({
   );
 }
 
-function SpaceReferenceTile({
+export function SpaceReferenceTile({
   reference,
   enlarge,
 }: {
@@ -116,7 +116,7 @@ function SpaceReferenceTile({
   );
 }
 
-function SpaceReferenceDialog({
+export function SpaceReferenceDialog({
   reference,
   spaceName,
   close,

@@ -1,0 +1,12 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { fn } from "@storybook/test";
+import { ChatHeader } from "@guest/components/R6Chat";
+import { apartment, hotel } from "./fixtures";
+import { ClearConfirmation } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Chat/Header", component: ChatHeader, tags: ["autodocs"], args: { s: apartment, hasContent: false, onClear: fn() } } satisfies Meta<typeof ChatHeader>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const EmptyConversation: Story = { name: "Empty conversation header" };
+export const WithClearAction: Story = { name: "Header with working clear confirmation", render: () => <ClearConfirmation initiallyOpen={false} />, args: { hasContent: true } };
+export const HotelOperator: Story = { name: "Hotel operator header", args: { s: hotel } };
+export const PropertyNameFallback: Story = { name: "Property-name contact fallback", args: { s: { ...hotel, operator: "" } } };

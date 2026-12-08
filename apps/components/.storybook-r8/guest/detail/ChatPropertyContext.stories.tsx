@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { ChatPropertyContext } from "@guest/components/R6Chat";
+import { apartment, hotel, validTrip, noDatesTrip } from "./fixtures";
+const meta = { title: "Guest site/Listing Detail/Chat/Selected property", component: ChatPropertyContext, tags: ["autodocs"], args: { s: apartment, trip: validTrip }, decorators: [Story => <div style={{ maxWidth: 285 }}><Story /></div>] } satisfies Meta<typeof ChatPropertyContext>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const SelectedApartment: Story = { name: "Selected apartment and trip" };
+export const SelectedHotel: Story = { name: "Selected hotel", args: { s: hotel } };
+export const NoDates: Story = { name: "Dates not selected", args: { trip: noDatesTrip } };
+export const PhotoUnavailable: Story = { name: "Property photo unavailable", args: { s: { ...apartment, photo: "" } } };

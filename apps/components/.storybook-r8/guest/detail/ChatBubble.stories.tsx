@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { ChatMessageBubble } from "@guest/components/R6Chat";
+import { savedMessages } from "./fixtures";
+const meta = { title: "Guest site/Listing Detail/Chat/Message bubble", component: ChatMessageBubble, tags: ["autodocs"], args: { message: savedMessages[0]! }, decorators: [Story => <div className="chat-log"><Story /></div>] } satisfies Meta<typeof ChatMessageBubble>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const SavedMessage: Story = { name: "Saved local message and timestamp" };
+export const MultilineMessage: Story = { name: "Multiline message", args: { message: savedMessages[1]! } };
+export const BilingualMessage: Story = { name: "Korean and English message", args: { message: { ...savedMessages[0]!, text: "안녕하세요. 체크인 시간을 확인하고 싶습니다.\nHello, could you confirm the check-in time?" } } };
+export const LongMessage: Story = { name: "Long message wraps safely", args: { message: { ...savedMessages[0]!, text: "Could you help us plan our arrival? ".repeat(35) } } };

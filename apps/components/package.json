@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.27.0",
   "type": "module",
-  "description": "DS-Starter educational design system with the assignment R8 Button and Listing Card review stories",
+  "description": "Airbnb redesign: R8 design-system stories and the actual shared, home, listing detail and booking components",
   "scripts": {
     "ai:usage": "node scripts/ai-usage.mjs",
     "ai:check": "node scripts/ai-check.mjs check",
@@ -22,8 +22,8 @@
     "ds:all": "node scripts/ds.mjs all",
     "ds:figma": "node scripts/figma-tokens.mjs",
     "ds:test": "node scripts/ds-test.mjs",
-    "storybook": "storybook dev -c .storybook-r8 -p 6006 --disable-telemetry",
-    "build-storybook": "storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
+    "storybook": "npm run build --prefix ../stays && storybook dev -c .storybook-r8 -p 6006 --disable-telemetry",
+    "build-storybook": "npm run build --prefix ../stays && storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
     "web:dev": "vite",
     "web:build": "vite build",
     "web:preview": "vite preview",
@@ -40,9 +40,9 @@
     "ai:check-page": "node scripts/page-cli.mjs check",
     "ds:review": "node scripts/review-cli.mjs",
     "ds:stacks": "node scripts/check-stacks.mjs",
-    "storybook:r8": "storybook dev -c .storybook-r8 -p 6006 --disable-telemetry",
-    "build": "storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
-    "build-storybook:r8": "storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
+    "storybook:r8": "npm run build --prefix ../stays && storybook dev -c .storybook-r8 -p 6006 --disable-telemetry",
+    "build": "npm run build --prefix ../stays && storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
+    "build-storybook:r8": "npm run build --prefix ../stays && storybook build -c .storybook-r8 -o storybook-static --disable-telemetry && node scripts/sanitize-storybook.mjs",
     "verify:r8": "node scripts/verify-r8-candidate.mjs"
   },
   "devDependencies": {

@@ -1,0 +1,11 @@
+import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/react";
+import { RoomPhotoTiles } from "@guest/components/R6Listing";
+import { apartment, nest, walkerhill } from "./fixtures";
+import { TilesWithTour } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Room photos and captions", component: RoomPhotoTiles, tags: ["autodocs"], args: { s: apartment, photos: apartment.gallery, onEnlarge: fn() }, render: args => <TilesWithTour s={args.s} photos={args.photos} /> } satisfies Meta<typeof RoomPhotoTiles>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const ApartmentPhotos: Story = { name: "Apartment photos and original captions" };
+export const HotelInteriorPhotos: Story = { name: "Hotel interiors with author and license", args: { s: nest, photos: nest.gallery } };
+export const HistoricalBedroomSource: Story = { name: "Historical bedroom photo with date caption", args: { s: walkerhill, photos: [walkerhill.gallery[2]!] } };

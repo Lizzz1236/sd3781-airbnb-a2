@@ -1,0 +1,13 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { HomeSearchFeedback } from "@guest/components/guest-home/Home";
+import { tripLabel, tripError, DEFAULT_TRIP, today } from "@guest/lib/r6Trip";
+import { catalog } from "@guest/lib/r6Catalog";
+import { selectedTrip } from "./harnesses";
+const meta = { title: "Guest site/Home/Search feedback", component: HomeSearchFeedback, args: { issue: "", notice: "" }, decorators: [Story => <div className="r6-search"><Story /></div>] } satisfies Meta<typeof HomeSearchFeedback>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const MissingDates: Story = { args: { issue: tripError(DEFAULT_TRIP) } };
+export const PastDates: Story = { args: { issue: tripError({ ...DEFAULT_TRIP, checkin: "2000-01-01", checkout: today() }) } };
+export const DateOrder: Story = { args: { issue: tripError(selectedTrip({ checkin: today(), checkout: today() })) } };
+export const GuestValidation: Story = { args: { issue: tripError(selectedTrip({ adults: 0 })) } };
+export const Applied: Story = { args: { notice: `Search applied: South Korea · ${tripLabel(selectedTrip())}. ${catalog.length} stays in the collection.` } };

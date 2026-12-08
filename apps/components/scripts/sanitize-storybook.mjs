@@ -1,11 +1,13 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync, cpSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const output = resolve('storybook-static');
 // Storybook emits build telemetry timestamps and machine-specific builder paths.
 // These are unnecessary for serving the static manager and stories.
 rmSync(resolve(output, 'project.json'), { force: true });
+// Storybook skips index.html while copying staticDirs. Preserve the complete guest app.
+cpSync(resolve('../stays/dist'), resolve(output, 'guest-app'), { recursive: true });
 const framePath = resolve(output, 'iframe.html');
 let frame = readFileSync(framePath, 'utf8');
 frame = frame.replace(/window\.FRAMEWORK_OPTIONS\s*=\s*[^;]*;/, 'window.FRAMEWORK_OPTIONS = {};');

@@ -17,12 +17,16 @@
     "resolveJsonModule": true,
     "allowImportingTsExtensions": true,
     "types": [
-      "node"
+      "node",
+      "vite/client"
     ],
     "baseUrl": ".",
     "paths": {
       "@/*": [
         "src/*"
+      ],
+      "@guest/*": [
+        "../stays/src/*"
       ]
     }
   },

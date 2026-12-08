@@ -1,0 +1,11 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { CreditReference } from "@guest/components/R6Listing";
+import { walkerhill } from "./fixtures";
+const photo = walkerhill.gallery[2]!;
+const meta = { title: "Guest site/Listing Detail/Photo credits", component: CreditReference, tags: ["autodocs"], args: { url: photo.sourceUrl, label: "Photo source" } } satisfies Meta<typeof CreditReference>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const OfficialPhotoSource: Story = { name: "Source link" };
+export const UsageLicense: Story = { name: "Usage license link", args: { url: photo.licenseUrl, label: "Usage license" } };
+export const RecordedHostListing: Story = { name: "Recorded host-listing source without guest link", args: { url: "https://www.airbnb.com/rooms/fixture", label: "Photo source" } };
+export const RecordedLicense: Story = { name: "License recorded in project credits", args: { url: "project-credits", label: "Usage license" } };

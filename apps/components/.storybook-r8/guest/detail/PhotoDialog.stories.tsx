@@ -1,0 +1,11 @@
+import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/react";
+import { PhotoDialog } from "@guest/components/R6Listing";
+import { apartment, walkerhill, hotel } from "./fixtures";
+import { OpenPhotoTour } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Photo tour dialog", component: PhotoDialog, tags: ["autodocs"], args: { s: apartment, index: 1, photos: apartment.gallery, close: fn() }, render: args => <OpenPhotoTour s={args.s} index={args.index} /> } satisfies Meta<typeof PhotoDialog>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const BedroomPhoto: Story = { name: "Apartment bedroom viewer" };
+export const HotelPhotoWithCredits: Story = { name: "Hotel photo and source/license credits", args: { s: walkerhill, photos: walkerhill.gallery, index: 2 } };
+export const SinglePhotoTour: Story = { name: "Single-photo tour", args: { s: hotel, photos: hotel.gallery, index: 0 } };

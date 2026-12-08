@@ -1,0 +1,23 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { fn, expect, userEvent, within } from "@storybook/test";
+import { ListingPhotoHero } from "@guest/components/R6Listing";
+import { apartment, hotel, twoPhotoStay } from "./fixtures";
+import { HeroWithTour } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Photo hero", component: ListingPhotoHero, tags: ["autodocs"], args: { s: apartment, photos: apartment.gallery, onEnlarge: fn() }, render: args => <HeroWithTour s={args.s} photos={args.photos} />, parameters: { docs: { description: { component: "The production mosaic with original captions. Click a tile to open the same native photo tour used in the guest listing; only local images load." } } } } satisfies Meta<typeof ListingPhotoHero>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const ThreePhotoMosaic: Story = { name: "Three-photo apartment mosaic" };
+export const TwoPhotoMosaic: Story = { name: "Two-photo hotel mosaic", args: { s: twoPhotoStay, photos: twoPhotoStay.gallery } };
+export const SinglePhoto: Story = { name: "Single-photo hotel hero", args: { s: hotel, photos: hotel.gallery } };
+export const CoverWithoutGallery: Story = { name: "Cover photo without a gallery", args: { photos: [] } };
+export const UnavailableCover: Story = { name: "Unavailable cover fallback", args: { s: { ...apartment, photo: "" }, photos: [] } };
+export const OpenNavigateAndClose: Story = { name: "Open, navigate, and close photo tour", play: async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  await userEvent.click(canvas.getByRole("button", { name: "Enlarge Living room · window nook" }));
+  const dialog = await canvas.findByRole("dialog", { name: "STAY 2572 photo tour" });
+  await expect(within(dialog).getByText("1 / 3")).toBeVisible();
+  await userEvent.click(within(dialog).getByRole("button", { name: "Next photo" }));
+  await expect(within(dialog).getByRole("heading", { name: "Bedroom — front view" })).toBeVisible();
+  await userEvent.click(within(dialog).getByRole("button", { name: "Close photo tour" }));
+  await expect(canvas.queryByRole("dialog")).not.toBeInTheDocument();
+} };

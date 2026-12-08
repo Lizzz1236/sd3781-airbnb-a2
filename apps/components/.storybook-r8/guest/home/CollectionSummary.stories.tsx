@@ -1,0 +1,13 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { CollectionCount, HomeResultsHeading, CatalogRateNote } from "@guest/components/guest-home/Home";
+import { catalog } from "@guest/lib/r6Catalog";
+const meta = { title: "Guest site/Home/Collection summary", component: CollectionCount } satisfies Meta<typeof CollectionCount>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const CollectionTotal: Story = {};
+export const OneStayTotal: Story = { args: { count: 1 } };
+export const EmptyCollectionTotal: Story = { args: { count: 0 } };
+export const AllResults: Story = { render: () => <><HomeResultsHeading style="All styles" count={catalog.length} /><CatalogRateNote /></> };
+export const HanokResults: Story = { render: () => <><HomeResultsHeading style="Hanok" count={catalog.filter(s => s.style === "Hanok").length} /><CatalogRateNote /></> };
+export const NoResults: Story = { render: () => <HomeResultsHeading style="Hanok" count={0} /> };
+export const NightlyRateNote: Story = { render: () => <CatalogRateNote /> };

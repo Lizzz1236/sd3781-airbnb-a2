@@ -1,0 +1,32 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { fn, expect, userEvent, waitFor, within } from "@storybook/test";
+import { RoomPhotosEditor } from "@guest/components/RoomPhotosEditor";
+import { apartment, hotel, bedroomPhoto } from "./fixtures";
+import { EditorWithStorage } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Upload editor", component: RoomPhotosEditor, tags: ["autodocs"], args: { stayId: apartment.id, stayName: apartment.name, close: fn() }, render: () => <EditorWithStorage />, parameters: { docs: { description: { component: "The real editor uses IndexedDB, resizes accepted files, requires permission, and removes local uploads. Each story mount receives a separate disposable database, never the property's real upload store." } } } } satisfies Meta<typeof RoomPhotosEditor>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const EmptyEditor: Story = { name: "Empty editor — upload disabled" };
+export const HotelEditor: Story = { name: "Hotel editor — property-specific spaces", render: () => <EditorWithStorage s={hotel} /> };
+export const PhotoSavedOnDevice: Story = { name: "Local uploaded photo and remove action", render: () => <EditorWithStorage seed /> };
+export const FileAndPermission: Story = { name: "Choose a local file and grant permission", play: async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const add = canvas.getByRole("button", { name: "Add photo" });
+  await expect(add).toBeDisabled();
+  const blob = await fetch(bedroomPhoto.src).then(response => response.blob());
+  await userEvent.upload(canvas.getByLabelText("Image (JPG, PNG or WebP · up to 8 MB)"), new File([blob], "bedroom.jpg", { type: "image/jpeg" }));
+  await expect(add).toBeDisabled();
+  await userEvent.click(canvas.getByRole("checkbox"));
+  await expect(add).toBeEnabled();
+} };
+export const SaveAndRemoveLocalPhoto: Story = { name: "Save and remove a local photo", play: async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const blob = await fetch(bedroomPhoto.src).then(response => response.blob());
+  await userEvent.upload(canvas.getByLabelText("Image (JPG, PNG or WebP · up to 8 MB)"), new File([blob], "bedroom.jpg", { type: "image/jpeg" }));
+  await userEvent.click(canvas.getByRole("checkbox"));
+  await userEvent.click(canvas.getByRole("button", { name: "Add photo" }));
+  await expect(await canvas.findByRole("status")).toHaveTextContent("Bedroom 1 added to STAY 2572 on this device.");
+  await userEvent.click(await canvas.findByRole("button", { name: "Remove" }));
+  await waitFor(() => expect(canvas.getByRole("status")).toHaveTextContent("Photo removed from this device."));
+  await expect(canvas.getByRole("button", { name: "Add photo" })).toBeDisabled();
+} };

@@ -10,7 +10,7 @@ const pkg = JSON.parse(read('package.json'));
 assert.equal(config.framework, null);
 assert.equal(config.outputDirectory, 'storybook-static');
 assert.equal(config.buildCommand, 'pnpm build-storybook:r8');
-assert.equal(config.installCommand, 'pnpm install --frozen-lockfile');
+assert.match(config.installCommand, /npm ci --prefix \.\.\/stays.*pnpm install --frozen-lockfile/);
 for (const name of ['build', 'build-storybook', 'build-storybook:r8']) {
   assert.match(pkg.scripts[name], /-c \.storybook-r8 -o storybook-static/);
   assert.match(pkg.scripts[name], /--disable-telemetry/);
@@ -23,17 +23,24 @@ for (const title of ['R8/Button', 'R8/Listing Card']) {
 for (const id of ['r8-button--try-buttons', 'r8-listing-card--stay-2572', 'r8-listing-card--korea-collection']) {
   assert(index.entries[id], `Missing ${id}`);
 }
-assert(entries.every((entry) => ['R8/Button', 'R8/Listing Card'].includes(entry.title)));
+const guestSections = ['Home', 'Listing Detail', 'Booking', 'Shared'];
+for (const section of guestSections) {
+  assert(entries.some(e => e.type === 'story' && e.title.startsWith(`Guest site/${section}/`)), `Missing ${section}`);
+}
+assert(entries.every(e => ['R8/Button', 'R8/Listing Card'].includes(e.title) || guestSections.some(s => e.title.startsWith(`Guest site/${s}/`))));
 for (const path of ['storybook-static/index.html', 'storybook-static/iframe.html', 'src/components/Button/fonts/OFL.txt', 'src/components/Button/fonts/inter-latin-600-normal.woff2', '.storybook-r8/inter-latin-400-normal.woff2']) {
   assert(existsSync(join(root, path)), `Missing ${path}`);
 }
 assert(!existsSync(join(root, 'storybook-static/project.json')), 'Generated telemetry metadata must be omitted');
 assert(!read('storybook-static/iframe.html').includes('/home/ubuntu/'), 'Local machine path in runtime output');
-const detail = read('.storybook-r8/static/r8-stays.html');
-assert.equal(read('storybook-static/r8-stays.html'), detail, 'Built detail differs from source');
-assert(detail.includes('window.__HANOK_REFS__=[];'), 'Private reference gallery must be empty');
-assert(!detail.includes('Property sources'), 'Removed guest footer returned');
+const detail = read('../stays/dist/index.html');
+assert.equal(read('storybook-static/guest-app/index.html'), detail);
 assert(!detail.includes('/home/ubuntu/'));
+const media = JSON.parse(read('../stays/media-manifest.json'));
+for (const asset of media) {
+  assert(existsSync(join(root, 'storybook-static', asset.file)), `Missing story asset ${asset.file}`);
+  assert(existsSync(join(root, 'storybook-static/guest-app', asset.file)), `Missing linked guest asset ${asset.file}`);
+}
 const forbidden = [];
 function inspect(directory = '', generated = false) {
   for (const entry of readdirSync(join(root, directory), { withFileTypes: true })) {
@@ -45,4 +52,4 @@ function inspect(directory = '', generated = false) {
 }
 inspect();
 assert.deepEqual(forbidden, [], 'Forbidden runtime metadata found');
-console.log(JSON.stringify({ status: 'passed', stories: entries.filter((entry) => entry.type === 'story').map(({ id, title }) => ({ id, title })), output: config.outputDirectory, detailMatchesSource: true, privateReferenceGalleryEmpty: true, forbiddenMetadata: forbidden }, null, 2));
+console.log(JSON.stringify({ status: 'passed', stories: entries.filter((entry) => entry.type === 'story').map(({ id, title }) => ({ id, title })), output: config.outputDirectory, detailMatchesSource: true, mediaCount: media.length, forbiddenMetadata: forbidden }, null, 2));

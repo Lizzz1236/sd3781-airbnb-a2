@@ -89,10 +89,12 @@ export function RoomPhotosEditor({
   close,
   stayId = "stay2572",
   stayName = "STAY 2572",
+  storageId = stayId,
 }: {
   close: () => void;
   stayId?: string;
   stayName?: string;
+  storageId?: string;
 }) {
   const [room, setRoom] = useState("Bedroom 1"),
     [file, setFile] = useState<File | null>(null),
@@ -103,7 +105,7 @@ export function RoomPhotosEditor({
   const availableSections = sections.filter(
     section => stayId === "stay2572" || section !== "Kitchen"
   );
-  const uploads = useRoomUploads(stayId);
+  const uploads = useRoomUploads(storageId);
   useEffect(() => {
     if (stayId !== "stay2572")
       setRoom(current => (current === "Kitchen" ? "Bedroom 1" : current));
@@ -138,7 +140,7 @@ export function RoomPhotosEditor({
       );
       const key =
         "upload-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7);
-      await withDb(stayId, "readwrite", s =>
+      await withDb(storageId, "readwrite", s =>
         s.put({
           key,
           title: room,
@@ -147,7 +149,7 @@ export function RoomPhotosEditor({
           blob,
         })
       );
-      window.dispatchEvent(new Event(eventName(stayId)));
+      window.dispatchEvent(new Event(eventName(storageId)));
       setMsg(room + " added to " + stayName + " on this device.");
       setFile(null);
       setEpoch(e => e + 1);
@@ -164,8 +166,8 @@ export function RoomPhotosEditor({
   }
   async function remove(key: string) {
     try {
-      await withDb(stayId, "readwrite", s => s.delete(key));
-      window.dispatchEvent(new Event(eventName(stayId)));
+      await withDb(storageId, "readwrite", s => s.delete(key));
+      window.dispatchEvent(new Event(eventName(storageId)));
       setMsg("Photo removed from this device.");
     } catch {
       setMsg("Could not remove this photo.");
@@ -202,15 +204,7 @@ export function RoomPhotosEditor({
           }}
         />
       </label>
-      <label className="check-access">
-        <input
-          type="checkbox"
-          checked={consent}
-          onChange={e => setConsent(e.target.checked)}
-        />
-        This photo shows {stayName}, has no personal documents, and I have
-        permission to use it.
-      </label>
+      <RoomPhotoPermission stayName={stayName} consent={consent} onChange={setConsent} />
       <div className="action-row">
         <button
           className="primary"
@@ -239,5 +233,19 @@ export function RoomPhotosEditor({
         </>
       )}
     </div>
+  );
+}
+
+export function RoomPhotoPermission({ stayName, consent, onChange }: { stayName: string; consent: boolean; onChange: (value: boolean) => void }) {
+  return (
+      <label className="check-access">
+        <input
+          type="checkbox"
+          checked={consent}
+          onChange={e => onChange(e.target.checked)}
+        />
+        This photo shows {stayName}, has no personal documents, and I have
+        permission to use it.
+      </label>
   );
 }

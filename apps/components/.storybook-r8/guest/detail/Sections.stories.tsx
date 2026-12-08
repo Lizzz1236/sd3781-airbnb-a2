@@ -1,0 +1,20 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { expect, userEvent, within } from "@storybook/test";
+import { ListingTabs } from "@guest/components/R6Listing";
+import { apartment } from "./fixtures";
+import { TabsWithSelection } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Sections tabs", component: ListingTabs, tags: ["autodocs"], args: { s: apartment, tab: "overview" }, render: args => <TabsWithSelection s={args.s} initialTab={args.tab} /> } satisfies Meta<typeof ListingTabs>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const OverviewSelected: Story = { name: "Overview selected" };
+export const RoomsSelected: Story = { name: "Rooms and spaces selected", args: { tab: "rooms" } };
+export const AmenitiesSelected: Story = { name: "Amenities selected", args: { tab: "amenities" } };
+export const LocationSelected: Story = { name: "Location selected", args: { tab: "location" } };
+export const HostSelected: Story = { name: "Host selected", args: { tab: "host" } };
+export const SwitchSection: Story = { name: "Switch a section locally", play: async ({ canvasElement }) => {
+  const canvas = within(canvasElement);
+  const rooms = canvas.getByRole("link", { name: "Rooms & spaces" });
+  await expect(rooms).toHaveAttribute("href", "#detail/stay2572/rooms");
+  await userEvent.click(rooms);
+  await expect(rooms).toHaveAttribute("aria-current", "page");
+} };

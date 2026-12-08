@@ -1,0 +1,10 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { Address } from "@guest/components/R6Listing";
+import { apartment, hotel } from "./fixtures";
+const meta = { title: "Guest site/Listing Detail/Address", component: Address, tags: ["autodocs"], args: { s: apartment } } satisfies Meta<typeof Address>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const BilingualApartment: Story = { name: "Korean and English apartment address" };
+export const BilingualHotel: Story = { name: "Korean and English hotel address", args: { s: hotel } };
+export const EnglishOnly: Story = { name: "English address only", args: { s: { ...hotel, addressLocal: "" } } };
+export const AwaitingVerification: Story = { name: "Address awaiting verification", args: { s: { ...hotel, addressLocal: "", addressEn: "" } } };

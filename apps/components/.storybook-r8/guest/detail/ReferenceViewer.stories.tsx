@@ -1,0 +1,11 @@
+import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/react";
+import { SpaceReferenceDialog, ReferenceImage } from "@guest/components/R6RoomReferences";
+import { kitchenReferences, bathroomReference } from "./fixtures";
+import { OpenReferenceViewer } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Reference viewer", component: SpaceReferenceDialog, subcomponents: { ReferenceImage }, tags: ["autodocs"], args: { reference: kitchenReferences[0]!, spaceName: "Full kitchen", close: fn() }, render: args => <OpenReferenceViewer reference={args.reference} spaceName={args.spaceName} /> } satisfies Meta<typeof SpaceReferenceDialog>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const KitchenViewer: Story = { name: "Kitchen image viewer" };
+export const BathroomViewer: Story = { name: "Hotel bathroom illustration viewer", args: { reference: bathroomReference, spaceName: "Guest bathroom" } };
+export const ImageUnavailable: Story = { name: "Reference image unavailable", args: { reference: { ...kitchenReferences[0]!, src: "data:image/png;base64,invalid" } }, render: args => <ReferenceImage reference={args.reference} className="space-reference-full-image" /> };

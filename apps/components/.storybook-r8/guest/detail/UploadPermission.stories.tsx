@@ -1,0 +1,10 @@
+import { fn } from "@storybook/test";
+import type { Meta, StoryObj } from "@storybook/react";
+import { RoomPhotoPermission } from "@guest/components/RoomPhotosEditor";
+import { apartment } from "./fixtures";
+import { PermissionToggle } from "./harnesses";
+const meta = { title: "Guest site/Listing Detail/Upload permission", component: RoomPhotoPermission, tags: ["autodocs"], args: { stayName: apartment.name, consent: false, onChange: fn() }, render: args => <PermissionToggle initialConsent={args.consent} /> } satisfies Meta<typeof RoomPhotoPermission>;
+export default meta;
+type Story = StoryObj<typeof meta>;
+export const PermissionRequired: Story = { name: "Permission not granted" };
+export const PermissionGranted: Story = { name: "Permission granted", args: { consent: true } };

@@ -1,6 +1,8 @@
 # SD3781 Assignment 2 · Korean stays
 
-Lum Lok Yi Liz 的住宿介面設計。這個 repository 將元件庫和網站分開建置；Vercel 應建立兩個 Project，各自指向下表的 Root Directory。
+Lum Lok Yi Liz 的住宿介面設計。老師可免登入開啟 [三頁住宿網站](https://sd3781-a2-stays.vercel.app/) 和 [R8 Storybook：STAY 2572 房源卡](https://sd3781-a2-storybook.vercel.app/?path=/story/r8-listing-card--stay-2572)。也可以直接[試用 R8 Button](https://sd3781-a2-storybook.vercel.app/?path=/story/r8-button--try-buttons)。
+
+2026 年 12 月 9 日，以下兩個 Vercel Production 專案以 `9d01990` 版本已測試的靜態檔分別發佈，沒有連接 Git 自動部署。已用未登入的瀏覽器完成日期選擇、測試訂房、從房源卡進入 STAY 2572，以及用鍵盤試按 Search。GitHub repository 目前維持私人。以下目錄也可以從原始碼獨立建置。
 
 | Vercel Project（建議名稱） | Root Directory | 打開後會看到 |
 | --- | --- | --- |

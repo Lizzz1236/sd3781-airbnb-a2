@@ -14,7 +14,10 @@
   --action-border: #999;
   --action-focus: #565656;
 }
-.stay-app .host-message-action {
+.stay-app .outline.host-message-action {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   --action-border: #db778e;
   --action-focus: #ad3f62;
 }
